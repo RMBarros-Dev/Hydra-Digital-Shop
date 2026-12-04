@@ -42,8 +42,11 @@ jobs:
       - run: dotnet restore
       - name: Audit direct and transitive NuGet packages
         run: |
-          dotnet list package --vulnerable --include-transitive --format json > nuget-audit.json
+          status=0
+          dotnet list "Hydra Digital Shop.slnx" package --vulnerable --include-transitive --format json > nuget-audit.json 2> nuget-audit.stderr || status=$?
           cat nuget-audit.json
+          cat nuget-audit.stderr
+          test "$status" -eq 0
           python -c "import json; d=json.load(open('nuget-audit.json')); assert d['projects']; assert not any(p.get('vulnerabilities') for project in d['projects'] for framework in project.get('frameworks',[]) for key in ('topLevelPackages','transitivePackages') for p in framework.get(key,[]))"
       - uses: actions/upload-artifact@v4
         if: always()
