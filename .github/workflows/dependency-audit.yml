@@ -28,6 +28,11 @@ jobs:
           npm run build
           npm audit --json > audit-after.json || test "$?" -eq 1
           cat audit-after.json
+      - name: Emit validated lockfile for reviewed handoff
+        run: |
+          echo LOCKFILE_BEGIN
+          cat package-lock.json
+          echo LOCKFILE_END
       - uses: actions/upload-artifact@v4
         if: always()
         with:
