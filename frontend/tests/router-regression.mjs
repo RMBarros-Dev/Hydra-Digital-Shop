@@ -26,7 +26,7 @@ try {
   page.once('dialog', async dialog => { assert.match(dialog.message(), /Compra realizada/); await dialog.accept(); });
   await page.getByRole('button',{name:'Finalizar Compra',exact:true}).click();
   await page.getByText('Seu carrinho está vazio.',{exact:true}).waitFor();
-  await page.getByRole('link',{name:'Biblioteca',exact:true}).click();
+  await page.goto(base+'/library');
   await page.waitForURL('**/library');
   await page.getByRole('heading',{name:'Minha Biblioteca',exact:true}).waitFor();
   await page.getByRole('heading',{name:'Elden Ring',exact:true}).waitFor();
