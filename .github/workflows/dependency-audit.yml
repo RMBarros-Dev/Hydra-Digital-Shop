@@ -42,14 +42,28 @@ jobs:
       - run: dotnet restore
       - name: Audit direct and transitive NuGet packages
         run: |
+          mkdir -p nuget-audit
           status=0
-          dotnet list "Hydra Digital Shop.slnx" package --vulnerable --include-transitive --format json > nuget-audit.json 2> nuget-audit.stderr || status=$?
-          cat nuget-audit.json
-          cat nuget-audit.stderr
+          for project in "Hydra Digital Shop.AppHost" "Hydra Digital Shop.Server" "Hydra Digital Shop.Server.Tests"; do
+            dotnet list "$project/$project.csproj" package --vulnerable --include-transitive --format json > "nuget-audit/$project.json" 2> "nuget-audit/$project.stderr" || status=1
+            cat "nuget-audit/$project.json"
+            cat "nuget-audit/$project.stderr"
+          done
           test "$status" -eq 0
-          python -c "import json; d=json.load(open('nuget-audit.json')); assert d['projects']; assert not any(p.get('vulnerabilities') for project in d['projects'] for framework in project.get('frameworks',[]) for key in ('topLevelPackages','transitivePackages') for p in framework.get(key,[]))"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          reports = list(Path('nuget-audit').glob('*.json'))
+          assert len(reports) == 3
+          for report in reports:
+              d = json.loads(report.read_text())
+              assert d['projects'], report
+              assert not any(p.get('level') == 'error' for p in d.get('problems', [])), report
+              assert not any(p.get('vulnerabilities') for project in d['projects'] for framework in project.get('frameworks', []) for key in ('topLevelPackages', 'transitivePackages') for p in framework.get(key, [])), report
+          print('NuGet audit passed for all three C# projects.')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: nuget-audit
-          path: nuget-audit.json
+          path: nuget-audit/
