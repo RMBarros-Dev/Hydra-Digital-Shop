@@ -1,5 +1,5 @@
 import { } from 'react';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../context/cart';
 
 export const CartPage: React.FC = () => {
   const { items, removeFromCart, total, checkout } = useCart();
