@@ -18,12 +18,12 @@ jobs:
       - run: npm ci
       - name: Audit JSON
         run: |
-          npm audit --json > audit-before.json || test "$?" -eq 1
+          npm audit --audit-level=low --json > audit-before.json || test "$?" -eq 1
           cat audit-before.json
       - run: npm run lint
       - run: npm run build
       - name: Enforce clean dependency audit
-        run: npm audit --json
+        run: npm audit --audit-level=low --json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
