@@ -32,3 +32,21 @@ jobs:
             frontend/audit-*.json
             frontend/package.json
             frontend/package-lock.json
+  nuget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore
+      - name: Audit direct and transitive NuGet packages
+        run: |
+          dotnet list package --vulnerable --include-transitive --format json > nuget-audit.json
+          cat nuget-audit.json
+          python -c "import json; d=json.load(open('nuget-audit.json')); assert d['projects']; assert not any(p.get('vulnerabilities') for project in d['projects'] for framework in project.get('frameworks',[]) for key in ('topLevelPackages','transitivePackages') for p in framework.get(key,[]))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nuget-audit
+          path: nuget-audit.json

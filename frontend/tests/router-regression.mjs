@@ -17,13 +17,25 @@ try {
   await page.goBack();
   await page.getByRole('link',{name:'Biblioteca',exact:true}).click();
   await page.waitForURL('**/library');
-  await page.getByRole('heading',{name:'Minha Biblioteca'}).waitFor();
+  await page.getByText('Sua biblioteca está vazia.',{exact:true}).waitFor();
   await page.goBack();
   await page.getByRole('link',{name:'Biblioteca',exact:true}).waitFor();
   await page.goto(base+'/cart');
   await page.getByRole('heading',{name:'Carrinho',exact:true}).waitFor();
+  await page.getByText('Elden Ring',{exact:true}).waitFor();
+  page.once('dialog', async dialog => { assert.match(dialog.message(), /Compra realizada/); await dialog.accept(); });
+  await page.getByRole('button',{name:'Finalizar Compra',exact:true}).click();
+  await page.getByText('Seu carrinho está vazio.',{exact:true}).waitFor();
+  await page.getByRole('link',{name:'Biblioteca',exact:true}).click();
+  await page.waitForURL('**/library');
+  await page.getByRole('heading',{name:'Minha Biblioteca',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Elden Ring',exact:true}).waitFor();
+  await page.getByText(/^HYDRA-/).waitFor();
+  await page.reload();
+  await page.getByRole('heading',{name:'Elden Ring',exact:true}).waitFor();
+  await page.getByText(/^HYDRA-/).waitFor();
   await page.goto(base+'/game/nonexistent');
   await page.getByText('Jogo não encontrado').waitFor();
   assert.deepEqual(errors, []);
-  console.log('Router regression: storefront, detail, cart, library, history, unknown game passed');
+  console.log('Router regression: storefront, detail, cart, empty library, simulated checkout, persisted library, history, unknown game passed');
 } finally { await browser.close(); }
