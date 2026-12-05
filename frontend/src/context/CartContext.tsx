@@ -1,23 +1,6 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Game } from '../data/mockGames';
-
-export type CartItem = {
-  game: Game;
-  quantity: number;
-  key?: string;
-};
-
-type CartContextType = {
-  items: CartItem[];
-  addToCart: (game: Game, qty?: number) => void;
-  removeFromCart: (id: string) => void;
-  clearCart: () => void;
-  total: number;
-  itemCount: number;
-  checkout: () => { success: boolean; purchased: CartItem[] };
-};
-
-const CartContext = createContext<CartContextType | undefined>(undefined);
+import { CartContext, type CartItem } from './cart';
 
 const STORAGE_KEY = 'hydra_cart_v1';
 
@@ -75,8 +58,3 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
 };
 
-export const useCart = () => {
-  const ctx = useContext(CartContext);
-  if (!ctx) throw new Error('useCart must be used within CartProvider');
-  return ctx;
-};

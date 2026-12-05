@@ -4,7 +4,7 @@ import { ShoppingCart } from 'lucide-react';
 import { mockGames } from '../data/mockGames';
 import type { Game } from '../data/mockGames';
 import GameCard from '../components/GameCard';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../context/cart';
 import CartDrawer from '../components/CartDrawer';
 import SkeletonCard from '../components/SkeletonCard';
 

@@ -1,0 +1,69 @@
+name: Dependency audit
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Audit JSON
+        run: |
+          npm audit --audit-level=low --json > audit-before.json || test "$?" -eq 1
+          cat audit-before.json
+      - run: npm run lint
+      - run: npm run build
+      - name: Enforce clean dependency audit
+        run: npm audit --audit-level=low --json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-audit
+          path: |
+            frontend/audit-*.json
+            frontend/package.json
+            frontend/package-lock.json
+  nuget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore
+      - name: Audit direct and transitive NuGet packages
+        run: |
+          mkdir -p nuget-audit
+          status=0
+          for project in "Hydra Digital Shop.AppHost" "Hydra Digital Shop.Server" "Hydra Digital Shop.Server.Tests"; do
+            dotnet list "$project/$project.csproj" package --vulnerable --include-transitive --format json > "nuget-audit/$project.json" 2> "nuget-audit/$project.stderr" || status=1
+            cat "nuget-audit/$project.json"
+            cat "nuget-audit/$project.stderr"
+          done
+          test "$status" -eq 0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          reports = list(Path('nuget-audit').glob('*.json'))
+          assert len(reports) == 3
+          for report in reports:
+              d = json.loads(report.read_text())
+              assert d['projects'], report
+              assert not any(p.get('level') == 'error' for p in d.get('problems', [])), report
+              assert not any(p.get('vulnerabilities') for project in d['projects'] for framework in project.get('frameworks', []) for key in ('topLevelPackages', 'transitivePackages') for p in framework.get(key, [])), report
+          print('NuGet audit passed for all three C# projects.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nuget-audit
+          path: nuget-audit/

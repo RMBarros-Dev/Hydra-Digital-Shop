@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Engineering governance
+- Documented proposed branch rules and release policy; explicit dependency audit gate.
+- Changed weekly metrics automation to propose a manual-review PR instead of pushing to the default branch.
+- Added isolated live API and idempotence validation for metrics.
+- Updated NuGet cryptography dependencies and frontend dependency lockfile; React Router 7 regression covers simulated checkout and persisted library.
+
+
 ### Added
 - CI para build da solução .NET e lint/build do frontend.
 - Testes xUnit para os cálculos de preço, descontos e quantidades de checkout.
