@@ -1,108 +1,126 @@
-<p align="right"><strong>Idioma:</strong> <a href="README.md">Português (Brasil)</a> · <a href="README.en.md">English</a></p>
+<p align="right"><strong>Language:</strong> <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.md">English</a></p>
 
-<p align="center"><img src="assets/brand/banner.svg" alt="Hydra Digital Shop — banner" width="100%" /></p>
-<p align="center"><img src="assets/brand/logo.svg" alt="Logotipo Hydra" width="76" /></p>
+<p align="center"><img src="assets/brand/banner.svg" alt="Hydra Digital Shop — graphite and orange editorial identity" width="100%" /></p>
+<p align="center"><img src="assets/brand/logo.svg" alt="Hydra Digital Shop H monogram" width="76" /></p>
 <h1 align="center">Hydra Digital Shop</h1>
-<p align="center"><strong>Loja digital demonstrativa com API ASP.NET Core, React e .NET Aspire.</strong></p>
+<p align="center"><strong>Full-Stack digital storefront study using ASP.NET Core, React and .NET Aspire.<br>Digital experience. Full-Stack architecture.</strong></p>
 <p align="center">
   <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" alt="Vite" />
-  <a href="https://github.com/RMBarros-Dev/Hydra-Digital-Shop/actions/workflows/ci.yml"><img src="https://github.com/RMBarros-Dev/Hydra-Digital-Shop/actions/workflows/ci.yml/badge.svg?branch=main" alt="Status da CI" /></a>
-  <a href="https://github.com/RMBarros-Dev/Hydra-Digital-Shop/actions/workflows/codeql.yml"><img src="https://github.com/RMBarros-Dev/Hydra-Digital-Shop/actions/workflows/codeql.yml/badge.svg?branch=main" alt="Status do CodeQL" /></a>
+  <a href="https://github.com/RMBarros-Dev/Hydra-Digital-Shop/actions/workflows/ci.yml"><img src="https://github.com/RMBarros-Dev/Hydra-Digital-Shop/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
+  <a href="https://github.com/RMBarros-Dev/Hydra-Digital-Shop/actions/workflows/codeql.yml"><img src="https://github.com/RMBarros-Dev/Hydra-Digital-Shop/actions/workflows/codeql.yml/badge.svg?branch=main" alt="CodeQL status" /></a>
 </p>
 
-## Índice
+## Contents
 
-- [01 · Contexto e posicionamento](#01--contexto-e-posicionamento)
-- [02 · Demonstração real e referências visuais](#02--demonstracao-real-e-referencias-visuais)
-- [03 · Funcionalidades e estado de implementação](#03--funcionalidades-e-estado-de-implementacao)
-- [04 · Arquitetura geral](#04--arquitetura-geral)
-- [05 · Stack tecnológica](#05--stack-tecnologica)
-- [06 · Estrutura de diretórios](#06--estrutura-de-diretorios)
-- [07 · Pré-requisitos e instalação](#07--pre-requisitos-e-instalacao)
-- [08 · Configuração de ambiente e dados](#08--configuracao-de-ambiente-e-dados)
-- [09 · Guia de utilização](#09--guia-de-utilizacao)
-- [10 · Testes e qualidade](#10--testes-e-qualidade)
-- [11 · Internacionalização e localização](#11--internacionalizacao-e-localizacao)
-- [12 · Deploy e infraestrutura](#12--deploy-e-infraestrutura)
-- [13 · Segurança e limitações](#13--seguranca-e-limitacoes)
-- [14 · Documentação complementar](#14--documentacao-complementar)
-- [15 · Contribuição, licença e créditos](#15--contribuicao-licenca-e-creditos)
+- [01 · Overview](#01--overview)
+- [02 · Context and Purpose](#02--context-and-purpose)
+- [03 · Functional Scope](#03--functional-scope)
+- [04 · Features and API Surface](#04--features-and-api-surface)
+- [05 · Architecture](#05--architecture)
+- [06 · Technology Stack](#06--technology-stack)
+- [07 · Requirements](#07--requirements)
+- [08 · Integrated Startup with Aspire](#08--integrated-startup-with-aspire)
+- [09 · Start the Backend Separately](#09--start-the-backend-separately)
+- [10 · Start the Frontend Separately](#10--start-the-frontend-separately)
+- [11 · Repository Structure](#11--repository-structure)
+- [12 · Configuration and Data](#12--configuration-and-data)
+- [13 · Security](#13--security)
+- [14 · Quality and Validation](#14--quality-and-validation)
+- [15 · Known Limitations](#15--known-limitations)
+- [16 · Development Methodology](#16--development-methodology)
+- [17 · Documentation and Engineering Principles](#17--documentation-and-engineering-principles)
+- [18 · License and Attribution](#18--license-and-attribution)
 
-## 01 · Contexto e posicionamento
+## 01 · Overview
 
+Hydra Digital Shop is a Full-Stack learning project exploring integration between an ASP.NET Core API and a React/TypeScript Web interface. .NET Aspire coordinates local development components.
 
+**Local demo:** Follow the [integrated Aspire setup](#08--integrated-startup-with-aspire) for a reproducible demonstration, or start the [backend](#09--start-the-backend-separately) and [frontend](#10--start-the-frontend-separately) separately.
 
-### Visão geral
+## 02 · Context and Purpose
 
-Hydra Digital Shop é um projeto de estudo Full Stack que explora a integração entre uma API ASP.NET Core e uma interface Web em React e TypeScript. O .NET Aspire coordena os componentes durante o desenvolvimento local.
+The project models a digital game storefront to practice frontend/backend integration, service organization, relational persistence and local orchestration. It is an educational software project, not a commercial payment platform.
 
-### Contexto e objetivo
+## 03 · Functional Scope
 
-O projeto modela uma loja digital de jogos para praticar integração frontend/backend, organização de serviços, persistência relacional e orquestração local. É um projeto educacional, não uma plataforma comercial de pagamentos.
+The repository documents a game catalogue, storefront pages, game details, a library view, cart interactions and a demonstrative checkout endpoint. Actual behavior should be checked against the current source code.
 
-## 02 · Demonstração real e referências visuais
+## 04 · Features and API Surface
 
-A documentação atual não identifica uma URL pública de demonstração. A demonstração reproduzível utiliza o ambiente local integrado pelo .NET Aspire ou a execução separada do backend e do frontend descrita no guia.
+- `GET /api/games` — retrieve the game catalogue.
+- `POST /api/checkout` — demonstrative checkout endpoint.
+- Storefront, library and game-detail interface pages.
+- Game cards and cart drawer components.
+- Cart state managed through React context.
+- Local component coordination through .NET Aspire AppHost.
 
-## 03 · Funcionalidades e estado de implementação
+The checkout rejects unknown catalogue IDs and rounds monetary values to two decimal places. It does not integrate with a payment provider or move real money.
 
-O estado apresentado nesta seção corresponde ao escopo descrito no README e no material referenciado pelo repositório. Não equivale, por si só, a uma homologação operacional ou a uma validação independente.
-
-### Escopo funcional
-
-O repositório documenta um catálogo de jogos, páginas de vitrine, detalhes dos jogos, visualização de biblioteca, interações de carrinho e um endpoint de checkout demonstrativo. O comportamento efetivo deve ser conferido no código-fonte atual.
-
-### Funcionalidades documentadas
-
-- Consulta do catálogo por `GET /api/games`.
-- Endpoint demonstrativo de checkout por `POST /api/checkout`.
-- Interface de loja com páginas de vitrine, biblioteca e detalhes.
-- Componentes de cartões de jogos e painel lateral do carrinho.
-- Estado do carrinho organizado por contexto React.
-- Inicialização coordenada pelo AppHost do .NET Aspire.
-
-O checkout rejeita identificadores ausentes no catálogo e arredonda valores monetários para duas casas decimais. Não integra um provedor de pagamento nem movimenta dinheiro real.
-
-## 04 · Arquitetura geral
-
-
-
-### Arquitetura
+## 05 · Architecture
 
 ```mermaid
 flowchart LR
-  Browser[Navegador] --> React[React 19 / TypeScript]
+  Browser[Browser] --> React[React 19 / TypeScript]
   React --> API[ASP.NET Core API]
   API --> EF[Entity Framework Core]
   EF --> DB[(SQL Server LocalDB)]
-  Host[.NET Aspire AppHost] -. coordena .-> React
-  Host -. coordena .-> API
+  Host[.NET Aspire AppHost] -. coordinates .-> React
+  Host -. coordinates .-> API
 ```
 
-Frontend e backend podem ser iniciados separadamente ou coordenados pelo AppHost, conforme o fluxo de desenvolvimento.
+The frontend and backend can be started independently or through the AppHost, depending on the development workflow.
 
-## 05 · Stack tecnológica
+## 06 · Technology Stack
 
-
-
-### Tecnologias por camada
-
-| Camada | Tecnologias |
+| Layer | Technology |
 |---|---|
 | Backend | C#, .NET 10, ASP.NET Core |
-| Persistência | Entity Framework Core, SQL Server LocalDB |
+| Persistence | Entity Framework Core, SQL Server LocalDB |
 | Frontend | React 19, TypeScript, Vite |
-| Estilização | Tailwind CSS |
-| Orquestração local | .NET Aspire |
+| Styling | Tailwind CSS |
+| Local orchestration | .NET Aspire |
 
-## 06 · Estrutura de diretórios
+## 07 · Requirements
 
+- .NET 10 SDK.
+- Node.js `^20.19.0` or `>=22.12.0`.
+- npm.
+- SQL Server LocalDB for the default local configuration.
+- Visual Studio with .NET Aspire support is optional.
 
+## 08 · Integrated Startup with Aspire
 
-### Estrutura do repositório
+From the repository root:
+
+```bash
+dotnet restore "Hydra Digital Shop.slnx"
+dotnet run --project "Hydra Digital Shop.AppHost/Hydra Digital Shop.AppHost.csproj"
+```
+
+Use AppHost logs to identify the local addresses assigned to each component.
+
+## 09 · Start the Backend Separately
+
+```bash
+dotnet run --project "Hydra Digital Shop.Server/Hydra Digital Shop.Server.csproj"
+```
+
+The server exposes the documented API routes. Confirm the actual listening address in the application output.
+
+## 10 · Start the Frontend Separately
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+When running outside Aspire, set `VITE_API_URL` to the API base URL. The current frontend code uses `http://localhost:5000` as a fallback when the variable is not defined.
+
+## 11 · Repository Structure
 
 ```text
 Hydra-Digital-Shop/
@@ -125,113 +143,83 @@ Hydra-Digital-Shop/
 └── Hydra Digital Shop.slnx
 ```
 
-## 07 · Pré-requisitos e instalação
+## 12 · Configuration and Data
 
+Use environment variables for environment-specific configuration. The default server configuration uses SQL Server LocalDB. Initial database creation is documented through `EnsureCreated()`; evaluate migrations and a durable persistence strategy before any production use.
 
+Never commit passwords, tokens or private connection strings.
 
-### Requisitos
+## 13 · Security
 
-- SDK do .NET 10.
-- Node.js `^20.19.0` ou `>=22.12.0`.
-- npm.
-- SQL Server LocalDB para a configuração local padrão.
-- Visual Studio com suporte a .NET Aspire é opcional.
+Before exposing the application publicly, review CORS, authentication, authorization, input validation, session handling and checkout security. A development configuration is not a production security baseline.
 
-## 08 · Configuração de ambiente e dados
+## 14 · Quality and Validation
 
-Esta seção reúne as informações documentadas sobre configuração e armazenamento. Variáveis sensíveis devem ser fornecidas pelo ambiente de execução, nunca commitadas.
+Use the repository's CI and CodeQL workflows as automated checks. Run backend build/tests and frontend install, lint and build commands according to the current project scripts. A passing workflow is evidence for the checks it actually runs, not proof of complete security or defect absence.
 
-### Configuração e variáveis
+## 15 · Known Limitations
 
-Utilize variáveis de ambiente para configurações específicas de cada ambiente. Não versione senhas, tokens ou strings de conexão privadas. O servidor utiliza SQL Server LocalDB como configuração padrão de desenvolvimento.
+- The documented default persistence is local SQL Server LocalDB.
+- The checkout endpoint is demonstrative and is not a payment-gateway integration.
+- Authentication, authorization, idempotency, real payment processing and production inventory workflows remain outside the documented scope.
+- Production readiness requires additional architecture, security, operational and data-persistence validation.
 
-### Persistência de dados
+## 16 · Development Methodology
 
-A criação inicial do banco está documentada por meio de `EnsureCreated()`. Antes de qualquer uso produtivo, avalie migrações, evolução de schema, persistência durável, backup e recuperação. A configuração local não demonstra uma estratégia de dados pronta para produção.
+The solution separates frontend, server and orchestration components. Prefer small, reviewable changes; validate HTTP contracts; review persistence behavior; and run the appropriate backend and frontend checks after changes.
 
-## 09 · Guia de utilização
+## 17 · Documentation and Engineering Principles
 
-
-
-### Inicialização integrada com Aspire
-
-Na raiz do repositório:
-
-```bash
-dotnet restore "Hydra Digital Shop.slnx"
-dotnet run --project "Hydra Digital Shop.AppHost/Hydra Digital Shop.AppHost.csproj"
-```
-
-Consulte os logs do AppHost para identificar os endereços locais atribuídos aos componentes.
-
-### Execução do backend
-
-```bash
-dotnet run --project "Hydra Digital Shop.Server/Hydra Digital Shop.Server.csproj"
-```
-
-O servidor disponibiliza as rotas de API documentadas. Confirme o endereço de escuta na saída da aplicação.
-
-### Execução do frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Ao executar fora do Aspire, configure `VITE_API_URL` com a URL base da API. O frontend utiliza `http://localhost:5000` como fallback quando a variável não está definida.
-
-## 10 · Testes e qualidade
-
-
-
-### Testes e qualidade
-
-Utilize os workflows de CI e CodeQL como verificações automatizadas. Execute build/testes do backend e instalação, lint e build do frontend conforme os scripts disponíveis no repositório. Um workflow aprovado comprova apenas as verificações efetivamente executadas.
-
-## 11 · Internacionalização e localização
-
-Não há pipeline de internacionalização/localização documentado neste repositório. Não se deve inferir suporte a idiomas ou variantes regionais.
-
-## 12 · Deploy e infraestrutura
-
-A documentação atual não identifica um provedor ou ambiente de produção publicado. O processo de deploy precisa ser definido e validado antes de qualquer afirmação de disponibilidade.
-
-## 13 · Segurança e limitações
-
-
-
-### Segurança
-
-Antes de expor a aplicação publicamente, revise CORS, autenticação, autorização, validação de entrada, gestão de sessão e segurança do checkout. A configuração de desenvolvimento não deve ser tratada como baseline de segurança de produção.
-
-### Limitações conhecidas
-
-- A persistência padrão documentada é SQL Server LocalDB local.
-- O endpoint de checkout é demonstrativo e não integra um gateway de pagamento.
-- Autenticação, autorização, idempotência, pagamento real e fluxos de estoque de produção permanecem fora do escopo documentado.
-- A prontidão para produção exige validação adicional de arquitetura, segurança, operação e persistência.
-
-## 14 · Documentação complementar
-
-
-
-### Metodologia e documentação
-
-A solução separa frontend, servidor e orquestração. Prefira alterações pequenas e revisáveis; valide contratos HTTP, revise o comportamento de persistência e execute as verificações adequadas de backend e frontend.
-
-- [Identidade visual](docs/brand/README.md).
-- [Banner](assets/brand/banner.svg) e [logotipo](assets/brand/logo.svg).
-- [Estrutura do projeto](docs/project-structure.md).
+- [Visual identity guide](docs/brand/README.md).
+- [Banner](assets/brand/banner.svg) and [logo](assets/brand/logo.svg).
+- [Project structure](docs/project-structure.md).
 - [Changelog](CHANGELOG.md).
 
-Princípios relevantes: separação de responsabilidades, configuração por ambiente, contratos de API claros, validação de dados, proteção de credenciais e revisão de dependências.
+Relevant principles include separation of responsibilities, environment-based configuration, clear API contracts, data validation, credential protection and dependency review. Documentation of a principle does not mean every control is implemented or audited.
 
-## 15 · Contribuição, licença e créditos
+**Contributing:** In your pull request, describe the goal, files affected, and checks run. Include tests for behavior changes and keep credentials, tokens, and personal data out of commits.
 
-Ao propor alterações, descreva o objetivo, os arquivos afetados e a validação realizada. Prefira mudanças pequenas e revisáveis; inclua testes quando alterar comportamento e nunca envie credenciais, tokens ou dados pessoais.
+## 18 · License and Attribution
 
-### Licença
+See [LICENSE.txt](LICENSE.txt) for the repository license and applicable terms.
 
-Consulte [LICENSE.txt](LICENSE.txt) para a licença e os termos aplicáveis.
+
+## Engineering Metrics
+
+<div align="center">
+  <img src="https://img.shields.io/github/stars/RMBarros-Dev/Hydra-Digital-Shop?style=flat-square&label=stars" alt="GitHub stars" />
+  <img src="https://img.shields.io/github/forks/RMBarros-Dev/Hydra-Digital-Shop?style=flat-square&label=forks" alt="GitHub forks" />
+  <img src="https://img.shields.io/github/issues/RMBarros-Dev/Hydra-Digital-Shop?style=flat-square&label=open%20issues" alt="Open issues" />
+  <img src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET 10" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=111111" alt="React 19" />
+</div>
+
+<!-- REPOSITORY_METRICS_START -->
+### Language distribution (GitHub Linguist)
+
+![Repository language distribution](assets/metrics/repository-languages.svg)
+
+| Language | Source bytes | Share |
+|---|---:|---:|
+| TypeScript | 27,548 | 42.42% |
+| C# | 18,824 | 28.99% |
+| CSS | 17,040 | 26.24% |
+| JavaScript | 1,161 | 1.79% |
+| HTML | 365 | 0.56% |
+
+_Total measured source bytes: 64,938. Refreshed: 2026-12-06 13:30 UTC._
+
+<!-- REPOSITORY_METRICS_END -->
+
+### Technical verification
+
+| Dimension | Implemented evidence | Measurement boundary |
+|---|---|---|
+| Backend | C#, .NET 10, ASP.NET Core | API implementation documented in the repository. |
+| Frontend | React 19, TypeScript, Vite 8, Tailwind CSS | Separate frontend application. |
+| Data access | Entity Framework Core and SQL Server LocalDB | Local development persistence; not a production database architecture. |
+| Orchestration | .NET Aspire AppHost | Local component coordination, not proof of cloud deployment. |
+| API surface | GET /api/games and demonstrative POST /api/checkout | Checkout does not connect to a payment provider. |
+| CI | [CI workflow](.github/workflows/ci.yml) | Current result is shown by the workflow badge above. |
+| Static security analysis | [CodeQL workflow](.github/workflows/codeql.yml) | Workflow execution is not a security certification. |
+| Automated test coverage | No coverage percentage stated in the current project documentation | Not inferred from CI status. |

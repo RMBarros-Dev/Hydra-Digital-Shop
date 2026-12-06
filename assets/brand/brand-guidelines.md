@@ -1,23 +1,34 @@
 # Identidade visual — Hydra Digital Shop
 
-## Conceito
+**Versão:** 2.0 · Identidade independente de projeto educacional e demonstrativo.
 
-E-commerce de jogos digitais com API ASP.NET Core, frontend React e orquestração com .NET Aspire.
+## Conceito
+O símbolo combina um H geométrico estrutural com dois losangos em destaque. A composição remete à organização de catálogo, seleção de jogos e conexão entre interface e serviços. Evita referências literais a carrinhos, controles, cabeças de hidra e ícones tecnológicos genéricos.
 
 ## Paleta
+| Token | HEX | Uso |
+|---|---|---|
+| Grafite | `#191C20` | Base da marca |
+| Grafite médio | `#292D32` | Superfícies |
+| Marfim | `#F5F0E6` | Tipografia e símbolo |
+| Laranja | `#E86F38` | Destaques |
+| Cinza quente | `#B8B6B0` | Texto auxiliar |
 
-| Token | Cor | Uso |
-| --- | --- | --- |
-| Base | `#10102B` | Fundo principal |
-| Primária | `#7C3AED` | Elementos de marca |
-| Destaque | `#22D3EE` | Ênfase e contraste |
+## Tipografia
+- Títulos: sans-serif robusta, Arial/Helvetica como fallback.
+- Texto: Inter, Segoe UI ou Arial.
+- Evitar neon, efeitos metálicos e gradientes roxos.
 
 ## Arquivos
+- `logo.svg`: símbolo principal para fundos escuros.
+- `logo-light.svg`: versão para fundos claros.
+- `banner.svg`: banner para README.
+- `project-mark.svg`: assinatura horizontal.
+- `brand-guidelines.md`: este guia.
 
-- `logo.svg`: símbolo vetorial.
-- `banner.svg`: banner horizontal para README e materiais do projeto.
-- `project-mark.svg`: marca compacta legada, preservada para compatibilidade.
-
-## Uso
-
-Preserve proporções, cores e área de respiro. Não aplicar sombras ou efeitos externos sem necessidade. A marca deve permanecer legível em fundos escuros.
+## Regras
+1. Preservar proporções, contraste e área livre mínima de 10% da largura do símbolo.
+2. Testar legibilidade em 32 px e 64 px.
+3. Não apresentar o projeto como loja comercial com pagamentos reais.
+4. Não aplicar a identidade a interfaces de produção sem revisar os tokens do frontend.
+5. Esta identidade não altera backend ASP.NET Core, frontend React, persistência ou .NET Aspire.

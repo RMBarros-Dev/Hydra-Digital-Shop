@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../context/cart';
 
 const CartDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
   const { items, removeFromCart, total, checkout } = useCart();
