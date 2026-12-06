@@ -2,7 +2,7 @@ import { } from 'react';
 import { ShoppingCart, Monitor } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Game } from '../data/mockGames';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../context/cart';
 
 const formatPrice = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 export const GameCard: React.FC<{ game: Game }> = ({ game }) => {

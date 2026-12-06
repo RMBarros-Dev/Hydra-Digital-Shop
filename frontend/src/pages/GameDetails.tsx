@@ -1,7 +1,7 @@
 import { } from 'react';
 import { useParams } from 'react-router-dom';
 import { mockGames } from '../data/mockGames';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../context/cart';
 
 export const GameDetails: React.FC = () => {
   const { id } = useParams();
