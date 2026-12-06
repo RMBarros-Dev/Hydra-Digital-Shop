@@ -1,12 +1,16 @@
-# Código de conduta
+# Código de Conduta do Hydra Digital Shop
 
-Quero manter este espaço técnico respeitoso, seguro e colaborativo.
+Este projeto é um espaço de aprendizado e colaboração. Este código vale para Issues, pull requests, revisões, discussões e outras interações do repositório.
 
-Ao participar de discussões, Issues ou Pull Requests, espero que todos:
-- tratem outras pessoas com respeito e cordialidade;
-- apresentem críticas técnicas sobre ideias e implementações, sem ataques pessoais;
-- compartilhem informações de forma honesta e responsável;
-- respeitem a privacidade e não publiquem dados ou credenciais de terceiros;
-- evitem assédio, discriminação, ameaças, insultos e conteúdo abusivo.
+## Como participar
 
-Posso encerrar ou remover interações que violem estas regras. Relatos podem ser encaminhados de forma privada pelo e-mail cienciadacomputacaorenan@gmail.com.
+- Trate as pessoas com respeito e acolha diferentes níveis de experiência.
+- Critique propostas, testes e código com argumentos técnicos, sem ataques pessoais.
+- Credite trabalhos de terceiros e não exponha informações pessoais, credenciais ou dados de outros participantes.
+- Assédio, discriminação, ameaças, intimidação, insultos e divulgação não autorizada de informações privadas não são aceitáveis.
+
+## Relatos e moderação
+
+Envie relatos de conduta em privado para [o contato do mantenedor](mailto:cienciadacomputacaorenan@gmail.com), com links, contexto e apenas as informações necessárias. Evite discussões públicas de denúncias. Relatos de vulnerabilidades seguem o canal da [Política de Segurança](SECURITY.md).
+
+O mantenedor pode orientar os participantes, limitar interações ou remover conteúdo abusivo ou inadequado conforme a situação. Espera-se que os envolvidos respeitem a privacidade de quem fez o relato e não pratiquem retaliação.
