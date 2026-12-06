@@ -184,6 +184,11 @@ Princípios relevantes: separação de responsabilidades, configuração por amb
 Consulte [LICENSE.txt](LICENSE.txt) para a licença e os termos aplicáveis.
 
 
+## Comunidade, segurança e licença
+
+- [Como contribuir](CONTRIBUTING.md) · [Código de Conduta](CODE_OF_CONDUCT.md)
+- [Política de segurança e relatos privados](SECURITY.md) · [Licença](LICENSE.txt)
+
 ## Métricas de Engenharia
 
 <div align="center">

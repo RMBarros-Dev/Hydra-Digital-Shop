@@ -184,6 +184,11 @@ Relevant principles include separation of responsibilities, environment-based co
 See [LICENSE.txt](LICENSE.txt) for the repository license and applicable terms.
 
 
+## Community, Security and License
+
+- [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy and private reporting](SECURITY.md) · [License](LICENSE.txt)
+
 ## Engineering Metrics
 
 <div align="center">
