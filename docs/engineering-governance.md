@@ -11,8 +11,8 @@ SemVer MAJOR (breaking public contract), MINOR (compatible functionality), PATCH
 - CI: build/test or quality checks.
 - CodeQL: static analysis; review alerts separately.
 - Dependency audit: fail on reported vulnerabilities or scan errors; NuGet includes transitive dependencies and npm audit gates low or higher.
-- Metrics runtime validation: live read-only API generation and fixture idempotence.
-- Repository engineering metrics: weekly Monday 04:17 UTC or manual dispatch on default branch only; opens a PR, never merges or pushes to default. Configure a narrowly scoped fine-grained token or GitHub App token as METRICS_PR_TOKEN (contents and pull requests write, metadata read); ordinary GITHUB_TOKEN PR events may not trigger checks. No secret is configured by this change. Existing open metrics PRs are left for review. Test publishing only after authorization.
+- Metrics runtime validation: live read-only API generation, fixture idempotence and recovery after the branch push succeeds but PR creation fails.
+- Repository engineering metrics: weekly Monday 04:17 UTC or manual dispatch on default branch only; opens a PR, never merges or pushes to default. After separate authorization, configure a dedicated GitHub App with `METRICS_APP_ID` (repository variable) and `METRICS_APP_PRIVATE_KEY` (repository secret), scoped to selected repositories with Contents and Pull requests write and Metadata read. Existing metrics PRs remain open for review. No credentials or settings are configured by this change.
 - Router regression: Chromium on Ubuntu 24.04, simulated checkout; not production payment validation.
 
 ## Proposed required checks
@@ -20,9 +20,9 @@ SemVer MAJOR (breaking public contract), MINOR (compatible functionality), PATCH
 - Build .NET solution and validate frontend
 - Analyze csharp
 - Analyze javascript-typescript
-- audit
-- nuget
+- Dependency security audit
+- NuGet security audit
 - browser
-- validate
+- Metrics runtime and publishing validation
 
 Draft JSON is not applied. Verify check names, alert dashboards, tags, token permissions and post-merge CI before activation/release.
