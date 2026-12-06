@@ -38,6 +38,8 @@
 
 Hydra Digital Shop is a Full-Stack learning project exploring integration between an ASP.NET Core API and a React/TypeScript Web interface. .NET Aspire coordinates local development components.
 
+**Local demo:** Follow the [integrated Aspire setup](#08--integrated-startup-with-aspire) for a reproducible demonstration, or start the [backend](#09--start-the-backend-separately) and [frontend](#10--start-the-frontend-separately) separately.
+
 ## 02 · Context and Purpose
 
 The project models a digital game storefront to practice frontend/backend integration, service organization, relational persistence and local orchestration. It is an educational software project, not a commercial payment platform.
@@ -174,6 +176,8 @@ The solution separates frontend, server and orchestration components. Prefer sma
 - [Changelog](CHANGELOG.md).
 
 Relevant principles include separation of responsibilities, environment-based configuration, clear API contracts, data validation, credential protection and dependency review. Documentation of a principle does not mean every control is implemented or audited.
+
+**Contributing:** In your pull request, describe the goal, files affected, and checks run. Include tests for behavior changes and keep credentials, tokens, and personal data out of commits.
 
 ## 18 · License and Attribution
 
