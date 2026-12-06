@@ -52,11 +52,11 @@
             "integration_id": 15368
           },
           {
-            "context": "audit",
+            "context": "Dependency security audit",
             "integration_id": 15368
           },
           {
-            "context": "nuget",
+            "context": "NuGet security audit",
             "integration_id": 15368
           },
           {
@@ -64,8 +64,20 @@
             "integration_id": 15368
           },
           {
-            "context": "validate",
+            "context": "Metrics runtime and publishing validation",
             "integration_id": 15368
+          }
+        ]
+      }
+    },
+    {
+      "type": "code_scanning",
+      "parameters": {
+        "code_scanning_tools": [
+          {
+            "tool": "CodeQL",
+            "alerts_threshold": "errors",
+            "security_alerts_threshold": "high_or_higher"
           }
         ]
       }
