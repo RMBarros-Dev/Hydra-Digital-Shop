@@ -7,3 +7,15 @@ Metrics: dedicated GitHub App, selected repositories only, Contents and Pull req
 Integration: record base and head SHA, review diff and alerts, require current checks, obtain authorization, squash merge, record resulting SHA. Run CI, smoke tests and deployment health checks. Stop rollout on failure. Revert squash commit via reviewed PR; never force push. Verify database backup and restoration separately.
 
 Release: list tags, check manifest and public contract, select SemVer, update Unreleased, verify final SHA and checks, obtain publication approval. Never overwrite tags.
+
+Required contexts:
+- Build .NET solution and validate frontend
+- Analyze csharp
+- Analyze javascript-typescript
+- Dependency security audit
+- NuGet security audit
+- browser
+- Metrics runtime and publishing validation
+
+## Smoke test
+Run .NET tests, frontend build and Chromium regression; verify simulated checkout and SQL Server backup.
