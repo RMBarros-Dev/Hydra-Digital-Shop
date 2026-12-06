@@ -36,7 +36,7 @@ jobs:
           total = sum(languages.values())
           if total <= 0:
               raise SystemExit("No measurable source bytes returned; existing metrics were not replaced.")
-          ordered = sorted(languages.items(), key=lambda item:item[1], reverse=True)
+          ordered = sorted(languages.items(), key=lambda item: (-item[1], item[0]))
           palette = ["#2563EB","#0F766E","#D97706","#7C3AED","#DB2777","#475569","#0891B2","#65A30D"]
           x, rects, legend, rows = 0.0, [], [], []
           for index,(name,size) in enumerate(ordered):

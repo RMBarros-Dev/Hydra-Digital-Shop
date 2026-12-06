@@ -38,8 +38,8 @@ jobs:
           end = source.index("\n          PY", start)
           script = textwrap.dedent(source[start:end])
           fixture = '''
-          import urllib.request, io
-          urllib.request.urlopen = lambda *args, **kwargs: io.BytesIO(b'{"Python": 1200, "JavaScript": 800}')
+          import urllib.request, io, os
+          urllib.request.urlopen = lambda *args, **kwargs: io.BytesIO(os.environ['FIXTURE_LANGUAGES'].encode())
           '''
           with tempfile.TemporaryDirectory() as tmp:
               root = pathlib.Path(tmp)
@@ -48,16 +48,19 @@ jobs:
                   if original.exists():
                       (root / name).write_bytes(original.read_bytes())
               env = dict(os.environ, GITHUB_TOKEN="fixture", REPOSITORY=os.environ["GITHUB_REPOSITORY"])
-              def run():
-                  subprocess.run(["python", "-c", textwrap.dedent(fixture) + script], cwd=tmp, env=env, check=True)
+              def run(languages):
+                  subprocess.run(["python", "-c", textwrap.dedent(fixture) + script], cwd=tmp, env=dict(env, FIXTURE_LANGUAGES=languages), check=True)
                   return {str(p.relative_to(root)): p.read_bytes() for p in root.rglob("*") if p.is_file()}
-              first = run()
-              second = run()
+              original = '{"Python": 1200, "TypeScript": 800, "JavaScript": 800}'
+              first = run(original)
+              second = run(original)
               assert first == second, "Metrics generator is not idempotent"
+              reordered = run('{"JavaScript": 800, "Python": 1200, "TypeScript": 800}')
+              assert first == reordered, "Equal-byte languages changed order with the API response"
               assert "assets/metrics/repository-languages.svg" in first
               import xml.etree.ElementTree as ET
               ET.fromstring(first["assets/metrics/repository-languages.svg"])
-              print("Metrics runtime and idempotence passed (mocked API; two identical runs).")
+              print("Metrics runtime and idempotence passed (mocked API; repeated and reordered equal-byte runs).")
           PY
       - name: Validate metrics PR publishing in isolated Git fixture
         run: python -m unittest discover -s tests -p 'test_metrics_publish.py' -v
